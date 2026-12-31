@@ -36,13 +36,10 @@
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 12px; padding: 14px 0;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      background: linear-gradient(135deg, #0ea5e9, #10b981);
-      color: #04101d; font-weight: 800; padding: 8px 12px; border-radius: 8px;
-      letter-spacing: 0.5px;
-    }
-    .brand-title h1 { font-size: 1.02rem; letter-spacing: 0.3px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo { width: 180px; height: 180px; flex: 0 0 180px; object-fit: contain; }
+    .brand-title { min-width: 0; }
+    .brand-title h1 { font-size: 30px; letter-spacing: 0.3px; overflow-wrap: anywhere; }
     .brand-title p { font-size: 0.78rem; color: var(--muted); }
     .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; }
     .nav-links a { color: var(--text); opacity: 0.9; }
@@ -62,15 +59,6 @@
       background: radial-gradient(circle at 80% 15%, rgba(14,165,233,0.16), transparent 45%),
                   radial-gradient(circle at 15% 80%, rgba(16,185,129,0.12), transparent 45%);
       border-bottom: 1px solid var(--border);
-    }
-    .banner-wrap {
-      margin-bottom: 28px; border-radius: 14px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--surface);
-      display: none;
-    }
-    .banner-wrap img {
-      width: 100%; max-width: 360px; height: auto; margin: 0 auto; display: block;
-      aspect-ratio: 1 / 1; object-fit: contain;
     }
     .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center; }
     .pill {
@@ -183,6 +171,9 @@
       .hero-grid, .sim-grid, .sensors-grid, .roi-grid, .pilot-grid { grid-template-columns: 1fr; }
       .hero h2 { font-size: 1.65rem; }
     }
+    @media (max-width: 480px) {
+      .brand-logo { width: 120px; height: 120px; flex-basis: 120px; }
+    }
   </style>
 </head>
 <body>
@@ -190,7 +181,7 @@
 <header>
   <div class="container nav">
     <div class="brand">
-      <div class="brand-badge">KAB</div>
+      <img class="brand-logo" src="logo-startup.svg" alt="KAB Engineering and Automation -(START-UP)" />
       <div class="brand-title">
         <h1>KAB ENGINEERING AND AUTOMATION -(START-UP)</h1>
         <p>ካብ ኢንጂነሪንግ እና አውቶሜሽን ባለአንድ አባል ኃ/የተ/የግ/ማህበር • Addis Ababa</p>
@@ -209,10 +200,6 @@
 
 <section class="hero">
   <div class="container">
-    <div class="banner-wrap" id="bannerWrap">
-      <img id="heroBannerImg" src="logo-startup.svg" alt="KAB Engineering and Automation -(START-UP)" onload="document.getElementById('bannerWrap').style.display='block';" onerror="document.getElementById('bannerWrap').style.display='none';" />
-    </div>
-
     <div class="hero-grid">
       <div>
         <span class="pill" data-en="Smart-Edge IIoT & Predictive Maintenance • Made in Ethiopia" data-am="ዘመናዊ የኢንዱስትሪ IIoT እና Edge-AI ጥበቃ • በኢትዮጵያ የተሰራ">Smart-Edge IIoT &amp; Predictive Maintenance • Made in Ethiopia</span>
