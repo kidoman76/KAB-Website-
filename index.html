@@ -6,1114 +6,783 @@
   <title>KAB Engineering and Automation One Member PLC | Smart-Edge IIoT & Predictive Maintenance</title>
   <style>
     :root {
-      --bg-dark: #0b1120;
-      --bg-card: #111827;
-      --bg-card-alt: #162035;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #0ea5e9;
-      --accent-glow: rgba(14, 165, 233, 0.25);
-      --green: #10b981;
+      --bg: #08101e;
+      --surface: #101c30;
+      --surface-2: #162640;
+      --border: #233858;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
       --amber: #f59e0b;
       --red: #ef4444;
-      --border: #1e293b;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
-
-    /* Navigation */
+    a { color: var(--cyan); text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(11, 17, 32, 0.92);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 16, 30, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; padding: 14px 0;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #04101d; font-weight: 800; padding: 8px 12px; border-radius: 8px;
+      letter-spacing: 0.5px;
     }
-
-    .brand-logo {
-      width: 128px;
-      height: 128px;
-      object-fit: contain;
-      flex-shrink: 0;
+    .brand-title h1 { font-size: 1.02rem; letter-spacing: 0.3px; }
+    .brand-title p { font-size: 0.78rem; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; }
+    .nav-links a { color: var(--text); opacity: 0.9; }
+    .nav-links a:hover { color: var(--cyan); }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px;
+      font-weight: 600; cursor: pointer; border: none; font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #04101d; }
+    .btn-outline { background: transparent; border: 1px solid var(--cyan); color: var(--cyan); }
+    .btn-lang { background: var(--surface-2); color: var(--cyan); border: 1px solid var(--border); padding: 7px 12px; font-size: 0.84rem; }
 
-    .brand-title h1 {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: #fff;
-    }
-
-    .brand-title span {
-      font-size: 30px;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    .lang-btn {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .lang-btn:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    /* Sections */
-    section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 3rem auto;
-    }
-
-    .section-tag {
-      display: inline-block;
-      background: var(--accent-glow);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-header h2 {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
-      color: #fff;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
-
-    /* Hero */
     .hero {
-      padding-top: 5rem;
-      padding-bottom: 4rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .hero h2 {
-      font-size: 2.65rem;
-      line-height: 1.18;
-      margin-bottom: 1.1rem;
-      background: linear-gradient(to right, #ffffff, #7dd3fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.08rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
-      transition: transform 0.15s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: #fff;
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      transition: border-color 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
-    }
-
-    .stat-item strong {
-      display: block;
-      font-size: 1.35rem;
-      color: var(--accent);
-    }
-
-    .stat-item span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Live LCD Preview Card in Hero */
-    .lcd-mockup {
-      background: #0f172a;
-      border: 2px solid #334155;
-      border-radius: 16px;
-      padding: 1.25rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-    }
-
-    .lcd-bezel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      font-size: 0.75rem;
-      color: #94a3b8;
-      letter-spacing: 0.06em;
-      font-weight: 700;
-    }
-
-    .led-group {
-      display: flex;
-      gap: 0.4rem;
-      align-items: center;
-    }
-
-    .led {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .led.green { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .led.red { background: #334155; }
-    .led.red.active { background: var(--red); box-shadow: 0 0 8px var(--red); }
-
-    .lcd-screen {
-      background: #020617;
-      border: 2px solid #1e293b;
-      border-radius: 10px;
-      padding: 1rem;
-      font-family: "Courier New", Courier, monospace;
-    }
-
-    .lcd-bar {
-      display: flex;
-      justify-content: space-between;
-      background: #0369a1;
-      color: #fff;
-      padding: 0.35rem 0.6rem;
-      border-radius: 4px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-
-    .lcd-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-      font-size: 0.82rem;
-    }
-
-    .lcd-cell {
-      background: #0f172a;
-      padding: 0.5rem 0.65rem;
-      border-radius: 6px;
-      border-left: 3px solid var(--accent);
-    }
-
-    .lcd-cell label {
-      display: block;
-      color: #94a3b8;
-      font-size: 0.7rem;
-    }
-
-    .lcd-cell val {
-      color: #38bdf8;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .lcd-status-banner {
-      margin-top: 0.75rem;
-      padding: 0.5rem;
-      border-radius: 6px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.82rem;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-      border: 1px solid var(--green);
-    }
-
-    /* Interactive Simulator */
-    .simulator-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-    }
-
-    .sim-controls h3, .sim-output h3 {
-      font-size: 1.15rem;
-      margin-bottom: 1rem;
-      color: #fff;
-    }
-
-    .control-group {
-      margin-bottom: 1.15rem;
-    }
-
-    .control-group label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      margin-bottom: 0.35rem;
-    }
-
-    .control-group input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .mode-pills {
-      display: flex;
-      gap: 0.6rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pill-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .sim-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
-
-    .sim-metric {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem;
-    }
-
-    .sim-metric span {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .sim-metric strong {
-      font-size: 1.25rem;
-      color: #fff;
-    }
-
-    .diagnosis-panel {
-      padding: 1rem;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid var(--green);
-      transition: all 0.25s;
-    }
-
-    .diagnosis-panel.warn {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: var(--amber);
-    }
-
-    .diagnosis-panel.fault {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: var(--red);
-    }
-
-    .diagnosis-panel h4 {
-      font-size: 0.95rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .diagnosis-panel p {
-      font-size: 0.84rem;
-      color: #e2e8f0;
-    }
-
-    /* 6-Sensor Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.35rem;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .card-num {
-      display: inline-block;
-      background: var(--accent-glow);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.7rem;
-    }
-
-    .feature-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 0.5rem;
-      color: #fff;
-    }
-
-    .feature-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* Product Configurator & ROI Calculator */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-    }
-
-    .select-input, .num-input {
-      width: 100%;
-      background: var(--bg-dark);
-      border: 1px solid #334155;
-      color: #fff;
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      margin-top: 0.35rem;
-    }
-
-    .roi-summary {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .roi-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.65rem 0;
+      padding: 44px 0 36px;
+      background: radial-gradient(circle at 80% 15%, rgba(14,165,233,0.16), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(16,185,129,0.12), transparent 45%);
       border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+    }
+    .banner-wrap {
+      margin-bottom: 28px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      display: none;
+    }
+    .banner-wrap img { width: 100%; height: auto; display: block; aspect-ratio: 2 / 1; object-fit: cover; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center; }
+    .pill {
+      display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 12px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h2 { font-size: 2.1rem; line-height: 1.22; margin-bottom: 14px; }
+    .hero p.lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .metric-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .metric-card strong { display: block; font-size: 1.15rem; color: var(--emerald); }
+    .metric-card span { font-size: 0.8rem; color: var(--muted); }
+
+    .lcd-panel {
+      background: #060d18; border: 2px solid #2b456e; border-radius: 14px; padding: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .lcd-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--cyan); border-bottom: 1px solid #1e3252;
+      padding-bottom: 8px; margin-bottom: 12px; font-family: monospace;
+    }
+    .lcd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-family: monospace; }
+    .lcd-cell { background: #0c182c; border: 1px solid #1e3252; border-radius: 8px; padding: 10px; }
+    .lcd-cell small { display: block; color: #7dd3fc; font-size: 0.72rem; }
+    .lcd-cell b { font-size: 1.05rem; color: #fff; }
+    .lcd-status {
+      margin-top: 12px; padding: 8px 12px; border-radius: 6px; font-family: monospace;
+      font-size: 0.82rem; font-weight: 700; text-align: center;
+      background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
-    .roi-row:last-child {
-      border-bottom: none;
-    }
+    section { padding: 54px 0; border-bottom: 1px solid var(--border); }
+    .section-tag { color: var(--cyan); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    .section-title { font-size: 1.7rem; margin: 6px 0 10px; }
+    .section-sub { color: var(--muted); max-width: 780px; margin-bottom: 28px; }
 
-    .roi-highlight {
-      color: var(--green);
-      font-weight: 700;
-      font-size: 1.15rem;
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
     }
+    .card h3 { font-size: 1.12rem; margin-bottom: 14px; color: #fff; }
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1; min-width: 170px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .tab-btn.active { border-color: var(--cyan); color: #fff; background: rgba(56,189,248,0.16); }
+    .control-group { margin-bottom: 15px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .out-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .out-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .out-box small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .out-box strong { font-size: 1.18rem; color: var(--cyan); }
+    .diag-banner {
+      padding: 14px; border-radius: 10px; border: 1px solid rgba(16,185,129,0.45);
+      background: rgba(16,185,129,0.12);
+    }
+    .diag-banner.warn { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.14); }
+    .diag-banner.trip { border-color: rgba(239,68,68,0.65); background: rgba(239,68,68,0.16); }
+    .diag-banner h4 { font-size: 0.96rem; margin-bottom: 4px; }
+    .diag-banner p { font-size: 0.88rem; color: var(--text); opacity: 0.92; }
 
-    /* Contact / Pilot Form */
-    .contact-card {
-      background: linear-gradient(135deg, #111827, #162035);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
+    /* Back-EMF & Pull-Out Torque Simulator Styles */
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 7px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.82rem; cursor: pointer; font-weight: 600;
     }
+    .preset-btn:hover, .preset-btn.active { border-color: var(--emerald); background: rgba(16,185,129,0.16); color: #fff; }
+    .motor-canvas-wrap {
+      background: #060d18; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; text-align: center; margin-bottom: 14px;
+    }
+    canvas#motorCanvas { width: 100%; max-width: 440px; height: 220px; display: block; margin: 0 auto; }
+    .bar-row { margin-bottom: 11px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+    .bar-track { height: 10px; background: #0a1324; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; transition: width 0.2s ease, background 0.2s ease; }
 
-    .contact-info ul {
-      list-style: none;
-      margin-top: 1.25rem;
-    }
+    .sensors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .sensor-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .sensor-tag { font-size: 0.74rem; font-weight: 700; color: var(--emerald); letter-spacing: 0.6px; }
+    .sensor-card h3 { font-size: 1.04rem; margin: 6px 0 8px; }
+    .sensor-card p { font-size: 0.88rem; color: var(--muted); }
 
-    .contact-info li {
-      margin-bottom: 0.85rem;
-      font-size: 0.94rem;
-      color: #cbd5e1;
+    .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    select, input[type="number"], input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.94rem; margin-top: 6px;
     }
+    .summary-row {
+      display: flex; justify-content: space-between; padding: 9px 0;
+      border-bottom: 1px dashed var(--border); font-size: 0.93rem;
+    }
+    .summary-row:last-child { border-bottom: none; font-size: 1.05rem; color: var(--emerald); }
 
-    .form-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
+    .pilot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .pilot-list { list-style: none; margin-top: 14px; }
+    .pilot-list li { margin-bottom: 10px; font-size: 0.93rem; }
 
-    .form-grid input, .form-grid select, .form-grid textarea {
-      background: var(--bg-dark);
-      border: 1px solid #334155;
-      color: #fff;
-      padding: 0.75rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 2rem 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
 
     @media (max-width: 900px) {
-      .hero, .simulator-box, .calc-grid, .contact-card {
-        grid-template-columns: 1fr;
-      }
-      .cards-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .hero h2 {
-        font-size: 2rem;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-      .sim-cards {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid, .sim-grid, .sensors-grid, .roi-grid, .pilot-grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 1.65rem; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <img class="brand-logo" src="logo.png" alt="KAB Engineering and Automation logo">
-        <div class="brand-title">
-          <h1 data-i18n="companyName">KAB Engineering and Automation PLC - START-UP</h1>
-          <span data-i18n="companySub">ካብ ኢንጂነሪንግ እና አውቶሜሽን ኃ/የተ/የግ/ማህበር • Addis Ababa</span>
-        </div>
-      </div>
-      <nav>
-        <a href="#simulator" data-i18n="navSim">Live Edge-AI Demo</a>
-        <a href="#sensors" data-i18n="navSensors">6-Sensor Hardware</a>
-        <a href="#calculator" data-i18n="navCalc">ETB ROI Calculator</a>
-        <a href="#pilot" data-i18n="navPilot">14-Day Factory Pilot</a>
-        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">አማርኛ / EN</button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div>
-      <span class="section-tag" data-i18n="heroTag">Smart-Edge IIoT & Predictive Maintenance • Made in Ethiopia</span>
-      <h2 data-i18n="heroTitle">Stop Motor Burnouts, Gearbox Failures & Blade Breakage Before Downtime Happens</h2>
-      <p data-i18n="heroDesc">
-        Purpose-built for Ethiopian factories in Akaki Kality, Bole Lemi, Kilinto, and Bishoftu. Our motor-mounted Edge-AI controller combines sub-second contactor cutoff, offline smartphone visibility (http://kab-line1.local), and dual-blade wear analytics—with zero cloud dependency.
-      </p>
-      <div class="hero-actions">
-        <a href="#simulator" class="btn-primary" data-i18n="heroBtn1">Try Interactive Edge-AI Simulator</a>
-        <a href="#pilot" class="btn-secondary" data-i18n="heroBtn2">Book 14-Day Factory Pilot</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <strong>&lt; 1.0 sec</strong>
-          <span data-i18n="stat1">Contactor Fault Cutoff</span>
-        </div>
-        <div class="stat-item">
-          <strong>100% Offline</strong>
-          <span data-i18n="stat2">Local Wi-Fi & RS485 Ready</span>
-        </div>
-        <div class="stat-item">
-          <strong>&lt; 3.5 Mos</strong>
-          <span data-i18n="stat3">Average Factory Payback</span>
-        </div>
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="brand-badge">KAB</div>
+      <div class="brand-title">
+        <h1>KAB ENGINEERING AND AUTOMATION ONE MEMBER PLC</h1>
+        <p>ካብ ኢንጂነሪንግ እና አውቶሜሽን ባለአንድ አባል ኃ/የተ/የግ/ማህበር • Addis Ababa</p>
       </div>
     </div>
+    <div class="nav-links">
+      <a href="#edge-sim" data-en="Live Edge-AI Demo" data-am="የቀጥታ Edge-AI ሙከራ">Live Edge-AI Demo</a>
+      <a href="#backemf-sim" data-en="Motor Back-EMF Sim" data-am="የሞተር Back-EMF ማሳያ">Motor Back-EMF Sim</a>
+      <a href="#sensors" data-en="6-Sensor Hardware" data-am="6 ሴንሰሮች">6-Sensor Hardware</a>
+      <a href="#roi" data-en="ETB ROI Calculator" data-am="የETB ትርፍ ማስያ">ETB ROI Calculator</a>
+      <a href="#pilot" data-en="14-Day Factory Pilot" data-am="የ14 ቀን ሙከራ">14-Day Factory Pilot</a>
+      <button class="btn btn-lang" id="langToggle" onclick="toggleLanguage()">አማርኛ / EN</button>
+    </div>
+  </div>
+</header>
 
-    <!-- LIVE LCD PREVIEW MOCKUP -->
-    <div class="lcd-mockup">
-      <div class="lcd-bezel-top">
-        <span>KAB MOTORGUARD • 3.2" TFT LCD</span>
-        <div class="led-group">
-          <span class="led green" id="heroLedGreen"></span>
-          <span class="led red" id="heroLedRed"></span>
+<section class="hero">
+  <div class="container">
+    <div class="banner-wrap" id="bannerWrap">
+      <img id="heroBannerImg" src="KAB_Logo_Banner_1280x640.png" alt="KAB Engineering and Automation One Member PLC" onload="document.getElementById('bannerWrap').style.display='block';" onerror="document.getElementById('bannerWrap').style.display='none';" />
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="pill" data-en="Smart-Edge IIoT & Predictive Maintenance • Made in Ethiopia" data-am="ዘመናዊ የኢንዱስትሪ IIoT እና Edge-AI ጥበቃ • በኢትዮጵያ የተሰራ">Smart-Edge IIoT &amp; Predictive Maintenance • Made in Ethiopia</span>
+        <h2 data-en="Stop Motor Burnouts, Gearbox Failures & Blade Breakage Before Downtime Happens" data-am="የሞተር መቃጠልን፣ የጊርቦክስ ብልሽትን እና የመቁረጫ ምላጭ መሰበርን አስቀድመው ያቁሙ">Stop Motor Burnouts, Gearbox Failures &amp; Blade Breakage Before Downtime Happens</h2>
+        <p class="lead" data-en="Purpose-built for Ethiopian factories in Akaki Kality, Bole Lemi, Kilinto, and Bishoftu. Our motor-mounted Edge-AI controller combines sub-second contactor cutoff, offline smartphone visibility (http://kab-line1.local), and dual-blade wear analytics—with zero cloud dependency." data-am="በአቃቂ ቃሊቲ፣ ቦሌ ለሚ፣ ቂሊንጦ እና ቢሾፍቱ ለሚገኙ የኢትዮጵያ ፋብሪካዎች የተሰራ። ያለ ኢንተርኔት በስልክ የሚታይ (http://kab-line1.local)፣ ከ1 ሰከንድ ባነሰ ጊዜ ኃይል የሚያቋርጥ እና የመቁረጫ ምላጭ መድከምን የሚተነብይ ቴክኖሎጂ።">Purpose-built for Ethiopian factories in Akaki Kality, Bole Lemi, Kilinto, and Bishoftu. Our motor-mounted Edge-AI controller combines sub-second contactor cutoff, offline smartphone visibility (http://kab-line1.local), and dual-blade wear analytics—with zero cloud dependency.</p>
+        <div class="hero-actions">
+          <a href="#edge-sim" class="btn btn-primary" data-en="Try Interactive Edge-AI Simulator" data-am="የEdge-AI ሲሙሌተር ይሞክሩ">Try Interactive Edge-AI Simulator</a>
+          <a href="#backemf-sim" class="btn btn-outline" data-en="Simulate Voltage Sag & Back-EMF" data-am="የቮልቴጅ መቀነስ እና Back-EMF ይመልከቱ">Simulate Voltage Sag &amp; Back-EMF</a>
+        </div>
+        <div class="metrics">
+          <div class="metric-card"><strong>&lt; 1.0 sec</strong><span data-en="Contactor Fault Cutoff" data-am="ፈጣን የኃይል ማቋረጫ">Contactor Fault Cutoff</span></div>
+          <div class="metric-card"><strong>100% Offline</strong><span data-en="Local Wi-Fi & RS485 Ready" data-am="ያለ ኢንተርኔት የሚሰራ">Local Wi-Fi &amp; RS485 Ready</span></div>
+          <div class="metric-card"><strong>&lt; 3.5 Mos</strong><span data-en="Average Factory Payback" data-am="አማካይ የወጪ መመለሻ ጊዜ">Average Factory Payback</span></div>
         </div>
       </div>
-      <div class="lcd-screen">
-        <div class="lcd-bar">
+
+      <div class="lcd-panel">
+        <div class="lcd-top">
+          <span>KAB MOTORGUARD • 3.2" TFT LCD</span>
           <span>http://kab-line1.local</span>
-          <span id="heroClock">LIVE EDGE-AI</span>
         </div>
         <div class="lcd-grid">
-          <div class="lcd-cell">
-            <label>3-PHASE VOLTAGE</label>
-            <val id="heroVolts">382.4 V</val>
-          </div>
-          <div class="lcd-cell">
-            <label>ACTIVE CURRENT</label>
-            <val id="heroAmps">14.2 A</val>
-          </div>
-          <div class="lcd-cell">
-            <label>CUTTING ENERGY</label>
-            <val id="heroEnergy">43.8 J/rev</val>
-          </div>
-          <div class="lcd-cell">
-            <label>SHAFT OPTICAL RPM</label>
-            <val id="heroRpm">1,452 RPM</val>
-          </div>
-          <div class="lcd-cell">
-            <label>GEARBOX VIBRATION</label>
-            <val id="heroVib">0.19 g (RMS)</val>
-          </div>
-          <div class="lcd-cell">
-            <label>BLADE WEAR / CUTS</label>
-            <val id="heroBlade">18% (1,240)</val>
-          </div>
+          <div class="lcd-cell"><small>3-PHASE VOLTAGE</small><b id="lcdVolt">382.4 V</b></div>
+          <div class="lcd-cell"><small>ACTIVE CURRENT</small><b id="lcdAmp">14.2 A</b></div>
+          <div class="lcd-cell"><small>CUTTING ENERGY</small><b id="lcdJrev">43.8 J/rev</b></div>
+          <div class="lcd-cell"><small>SHAFT OPTICAL RPM</small><b id="lcdRpm">1,452 RPM</b></div>
+          <div class="lcd-cell"><small>GEARBOX VIBRATION</small><b id="lcdVib">0.19 g (RMS)</b></div>
+          <div class="lcd-cell"><small>BLADE WEAR / CUTS</small><b id="lcdWear">18% (1,240)</b></div>
         </div>
-        <div class="lcd-status-banner" id="heroBanner">
-          STATUS: HEALTHY • SHARP BLADE & GEARBOX OK
-        </div>
+        <div class="lcd-status" id="lcdStatus">STATUS: HEALTHY • SHARP BLADE &amp; GEARBOX OK</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- INTERACTIVE EDGE-AI SIMULATOR -->
-  <section id="simulator">
-    <div class="section-header">
-      <span class="section-tag" data-i18n="simTag">Interactive Edge-AI Diagnostic Engine</span>
-      <h2 data-i18n="simTitle">Test Our 2×2 Fault Attribution & Dual-Blade Wear Engine</h2>
-      <p data-i18n="simDesc">
-        Adjust motor load current, grid voltage sag, optical RPM, and gearbox vibration below to see how our Slip-Compensated Specific Cutting Energy (J/rev) separates pure blade dulling from gearbox bearing wear.
-      </p>
-    </div>
+<!-- SECTION 1: DUAL-BLADE & 2x2 FAULT ATTRIBUTION SIMULATOR -->
+<section id="edge-sim">
+  <div class="container">
+    <div class="section-tag">Interactive Edge-AI Diagnostic Engine</div>
+    <h2 class="section-title">Test Our 2×2 Fault Attribution &amp; Dual-Blade Wear Engine</h2>
+    <p class="section-sub">Adjust motor load current, grid voltage sag, optical RPM, and gearbox vibration below to see how our Slip-Compensated Specific Cutting Energy (J/rev) separates pure blade dulling from gearbox bearing wear.</p>
 
-    <div class="simulator-box">
-      <div class="sim-controls">
-        <h3>1. Select Blade Geometry & Machine Parameters</h3>
-        <div class="mode-pills">
-          <button class="pill-btn active" id="btnCircular" onclick="setBladeMode('circular')">Rotary Circular Saw (%/hr)</button>
-          <button class="pill-btn" id="btnStraight" onclick="setBladeMode('straight')">Cut-to-Length Straight Shear (%/1,000 cuts)</button>
+    <div class="sim-grid">
+      <div class="card">
+        <h3>1. Select Blade Geometry &amp; Machine Parameters</h3>
+        <div class="mode-tabs">
+          <button class="tab-btn active" id="btnSaw" onclick="setBladeMode('saw')">Rotary Circular Saw (%/hr)</button>
+          <button class="tab-btn" id="btnShear" onclick="setBladeMode('shear')">Cut-to-Length Straight Shear (%/1,000 cuts)</button>
         </div>
 
         <div class="control-group">
-          <label><span>Grid Voltage (L1-L3 Avg)</span><strong id="lblVolt">380 V</strong></label>
-          <input type="range" id="inVolt" min="320" max="420" value="380" oninput="updateSimulator()" />
+          <div class="control-label"><span>Grid Voltage (L1-L3 Avg)</span><strong id="valVolt">380 V</strong></div>
+          <input type="range" id="inVolt" min="320" max="420" value="380" oninput="updateEdgeSim()" />
         </div>
-
         <div class="control-group">
-          <label><span>Cutting Load Current (Amps)</span><strong id="lblAmp">15.0 A</strong></label>
-          <input type="range" id="inAmp" min="6" max="32" step="0.5" value="15" oninput="updateSimulator()" />
+          <div class="control-label"><span>Cutting Load Current (Amps)</span><strong id="valAmp">15.0 A</strong></div>
+          <input type="range" id="inAmp" min="6" max="32" step="0.5" value="15" oninput="updateEdgeSim()" />
         </div>
-
         <div class="control-group">
-          <label><span>Optical Shaft Speed (RPM)</span><strong id="lblRpm">1450 RPM</strong></label>
-          <input type="range" id="inRpm" min="900" max="1500" step="10" value="1450" oninput="updateSimulator()" />
+          <div class="control-label"><span>Optical Shaft Speed (RPM)</span><strong id="valRpm">1450 RPM</strong></div>
+          <input type="range" id="inRpm" min="900" max="1500" step="10" value="1450" oninput="updateEdgeSim()" />
         </div>
-
         <div class="control-group">
-          <label><span>Satellite Gearbox Pod Vibration (g-force RMS)</span><strong id="lblVib">0.20 g</strong></label>
-          <input type="range" id="inVib" min="0.05" max="1.10" step="0.05" value="0.20" oninput="updateSimulator()" />
+          <div class="control-label"><span>Satellite Gearbox Pod Vibration (g-force RMS)</span><strong id="valVib">0.20 g</strong></div>
+          <input type="range" id="inVib" min="0.05" max="1.10" step="0.05" value="0.20" oninput="updateEdgeSim()" />
         </div>
       </div>
 
-      <div class="sim-output">
+      <div class="card">
         <h3>2. Real-Time Edge-AI Output (ESP32 On-Device)</h3>
-        <div class="sim-cards">
-          <div class="sim-metric">
-            <span>Specific Cutting Energy</span>
-            <strong id="outJrev">46.5 J/rev</strong>
-          </div>
-          <div class="sim-metric">
-            <span>Calculated Blade Wear</span>
-            <strong id="outWear">16.2%</strong>
-          </div>
-          <div class="sim-metric">
-            <span>Wear Rate Metric</span>
-            <strong id="outRate">1.8 %/hr</strong>
-          </div>
-          <div class="sim-metric">
-            <span>Contactor Relay State</span>
-            <strong id="outRelay" style="color: var(--green);">CLOSED (RUN)</strong>
-          </div>
+        <div class="out-grid">
+          <div class="out-box"><small>Specific Cutting Energy</small><strong id="outJrev">46.5 J/rev</strong></div>
+          <div class="out-box"><small>Calculated Blade Wear</small><strong id="outWear">16.2%</strong></div>
+          <div class="out-box"><small>Wear Rate Metric</small><strong id="outRate">1.8 %/hr</strong></div>
+          <div class="out-box"><small>Contactor Relay State</small><strong id="outRelay" style="color:var(--emerald)">CLOSED (RUN)</strong></div>
         </div>
-
-        <div class="diagnosis-panel" id="diagBox">
+        <div class="diag-banner" id="diagBox">
           <h4 id="diagTitle">2×2 MATRIX: NORMAL OPERATION</h4>
-          <p id="diagText">Cutting energy (J/rev) and gearbox vibration are within sharp baseline limits. Grid voltage fluctuations are automatically compensated.</p>
+          <p id="diagDesc">Cutting energy (J/rev) and gearbox vibration are within sharp baseline limits. Grid voltage fluctuations are automatically compensated.</p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 6-SENSOR HARDWARE ARCHITECTURE -->
-  <section id="sensors">
-    <div class="section-header">
-      <span class="section-tag" data-i18n="senTag">Complete 6-Sensor Hardware Suite</span>
-      <h2 data-i18n="senTitle">Direct Motor-Body & Gearbox Contact Engineering</h2>
-      <p data-i18n="senDesc">
-        Housed in locally 3D-printed luxury curved PETG enclosures with stainless steel worm-gear hose clamp straps and internal high-voltage isolation barriers.
-      </p>
+<!-- SECTION 2: INDUCTION MOTOR VOLTAGE-SAG, BACK-EMF & PULL-OUT TORQUE SIMULATION -->
+<section id="backemf-sim">
+  <div class="container">
+    <div class="section-tag">Electromagnetic Physics &amp; Protection Simulation</div>
+    <h2 class="section-title">How Grid Voltage Sags Reduce Back-EMF &amp; Pull Excess Current</h2>
+    <p class="section-sub">Simulate what happens inside a 3-phase induction motor when Ethiopian utility voltage drops: lower stator flux slows the rotor slightly, reducing internal Counter-EMF (E<sub>b</sub>) and widening (V &minus; E<sub>b</sub>) so extra current rushes in—until pull-out torque collapses and KAB Relay 1 trips in &lt;1 second.</p>
+
+    <div class="sim-grid">
+      <div class="card">
+        <h3>1. Interactive Motor Animation &amp; Grid Presets</h3>
+        <div class="preset-row">
+          <button class="preset-btn active" onclick="applyEmfPreset(400, 100, this)">Nominal Grid (400 V)</button>
+          <button class="preset-btn" onclick="applyEmfPreset(355, 100, this)">11% Grid Sag (355 V)</button>
+          <button class="preset-btn" onclick="applyEmfPreset(320, 100, this)">Severe Sag (320 V)</button>
+          <button class="preset-btn" onclick="applyEmfPreset(255, 100, this)">Pull-Out Stall (&lt;265 V)</button>
+        </div>
+
+        <div class="motor-canvas-wrap">
+          <canvas id="motorCanvas" width="440" height="220"></canvas>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><span>Supply Line Voltage (V<sub>L-L</sub>)</span><strong id="emfVoltVal">400 V</strong></div>
+          <input type="range" id="emfVolt" min="220" max="420" value="400" oninput="updateEmfSim()" />
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Mechanical Cutting Load Torque (%)</span><strong id="emfLoadVal">100 %</strong></div>
+          <input type="range" id="emfLoad" min="40" max="140" value="100" oninput="updateEmfSim()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Live Back-EMF (E<sub>b</sub>), Current Surge &amp; Pull-Out Torque</h3>
+        <div class="out-grid">
+          <div class="out-box"><small>Phase Voltage (V<sub>ph</sub>) vs Back-EMF (E<sub>b</sub>)</small><strong id="emfVvsE">230.9 V vs 214.2 V</strong></div>
+          <div class="out-box"><small>Stator Line Current (Amps)</small><strong id="emfCurrent">14.5 A</strong></div>
+          <div class="out-box"><small>Rotor Speed &amp; Slip</small><strong id="emfSpeed">1,455 RPM (3.0%)</strong></div>
+          <div class="out-box"><small>Winding Heating (I²R)</small><strong id="emfHeat">100% (Normal)</strong></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-head"><span>Internal Push-Back Voltage (Back-EMF E<sub>b</sub>)</span><strong id="barEmfTxt">92.8% of V<sub>ph</sub></strong></div>
+          <div class="bar-track"><div class="bar-fill" id="barEmf" style="width:92.8%; background:var(--cyan);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Peak Pull-Out Torque Margin (T<sub>max</sub> &prop; V²)</span><strong id="barTorqueTxt">220% vs 100% Load</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="barTorque" style="width:88%; background:var(--emerald);"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:16px;">
+          <div class="bar-head"><span>Stator Copper Heat Load (I²R Losses)</span><strong id="barHeatTxt">100% Rated</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="barHeat" style="width:28%; background:var(--emerald);"></div></div>
+        </div>
+
+        <div class="diag-banner" id="emfDiagBox">
+          <h4 id="emfDiagTitle">BALANCED ELECTROMAGNETIC TORQUE</h4>
+          <p id="emfDiagDesc">Strong Back-EMF opposes incoming line voltage, keeping stator current at rated 14.5 A and winding temperature safe.</p>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="cards-grid">
-      <div class="feature-card">
-        <span class="card-num">SENSOR 01 • ELECTRICAL</span>
+<!-- SECTION 3: 6-SENSOR HARDWARE SUITE -->
+<section id="sensors">
+  <div class="container">
+    <div class="section-tag">Complete 6-Sensor Hardware Suite</div>
+    <h2 class="section-title">Direct Motor-Body &amp; Gearbox Contact Engineering</h2>
+    <p class="section-sub">Housed in locally 3D-printed luxury curved PETG enclosures with stainless steel worm-gear hose clamp straps and internal high-voltage isolation barriers.</p>
+
+    <div class="sensors-grid">
+      <div class="sensor-card">
+        <span class="sensor-tag">SENSOR 01 • ELECTRICAL</span>
         <h3>3× ZMPT101B True-RMS Voltage</h3>
         <p>Detects single-phasing, phase loss, and &gt;5% voltage imbalance across Ethiopian industrial lines, triggering sub-second contactor cutoff.</p>
       </div>
-      <div class="feature-card">
-        <span class="card-num">SENSOR 02 • MCSA LOAD</span>
+      <div class="sensor-card">
+        <span class="sensor-tag">SENSOR 02 • MCSA LOAD</span>
         <h3>3× ACS712 Hall-Effect Current</h3>
         <p>Captures continuous circular saw current drift and discrete cut-to-length guillotine shear stroke peaks via dual 16-bit ADS1115 ADCs.</p>
       </div>
-      <div class="feature-card">
-        <span class="card-num">SENSOR 03 • STATOR CONTACT</span>
-        <h3>Direct-Contact DHT11 Sensor</h3>
-        <p>Mounted inside a recessed bottom floor aperture so the sensor face presses directly against the motor stator housing when strapped down.</p>
+      <div class="sensor-card">
+        <span class="sensor-tag">SENSOR 03 • STATOR CONTACT</span>
+        <h3>Recessed Bottom-Floor DHT11</h3>
+        <p>Mounted flush inside a recessed bottom floor pocket so the sensor face presses directly against the motor stator cooling fins when strapped down.</p>
       </div>
-      <div class="feature-card">
-        <span class="card-num">SENSOR 04 • SHAFT SPEED</span>
+      <div class="sensor-card">
+        <span class="sensor-tag">SENSOR 04 • SHAFT SPEED</span>
         <h3>FC-03 Optical IR + 20-Slot Disc</h3>
         <p>Overhanging adjustable drop bracket aligns over a 20-slot shaft encoder wheel (5mm–28mm) to measure true shaft RPM and rotor slip.</p>
       </div>
-      <div class="feature-card">
-        <span class="card-num">SENSOR 05 • GEARBOX POD</span>
+      <div class="sensor-card">
+        <span class="sensor-tag">SENSOR 05 • GEARBOX POD</span>
         <h3>ADXL345 3-Axis Accelerometer</h3>
         <p>Mounted inside the bolt-on Satellite Gearbox Pod to measure RMS g-force and Crest Factor for early gear-tooth and bearing wear detection.</p>
       </div>
-      <div class="feature-card">
-        <span class="card-num">SENSOR 06 • GEARBOX THERMAL</span>
+      <div class="sensor-card">
+        <span class="sensor-tag">SENSOR 06 • GEARBOX THERMAL</span>
         <h3>DS18B20 Waterproof Temp Probe</h3>
         <p>Monitors coupled gearbox casing temperature up to 125°C over a shielded 4-wire cable to detect lubrication loss before seizure.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ETB ROI & DEPLOYMENT CALCULATOR -->
-  <section id="calculator">
-    <div class="section-header">
-      <span class="section-tag" data-i18n="calcTag">Local ETB Pricing & Factory Payback</span>
-      <h2 data-i18n="calcTitle">Calculate Your Factory Investment & ROI in Ethiopian Birr</h2>
-      <p data-i18n="calcDesc">
-        Paid 100% in ETB with zero foreign-currency bottlenecks. Preventing just one burnt 15 kW motor or ruined batch of cut steel tubes pays for the hardware.
-      </p>
-    </div>
+<!-- SECTION 4: ETB ROI CALCULATOR -->
+<section id="roi">
+  <div class="container">
+    <div class="section-tag">Local ETB Pricing &amp; Factory Payback</div>
+    <h2 class="section-title">Calculate Your Factory Investment &amp; ROI in Ethiopian Birr</h2>
+    <p class="section-sub">Paid 100% in ETB with zero foreign-currency bottlenecks. Preventing just one burnt 15 kW motor or ruined batch of cut steel tubes pays for the hardware.</p>
 
-    <div class="calc-grid">
-      <div>
+    <div class="roi-grid">
+      <div class="card">
+        <h3>Configure Your Factory Deployment</h3>
         <div class="control-group">
           <label><strong>Select Controller Package</strong></label>
-          <select id="pkgType" class="select-input" onchange="updateROI()">
+          <select id="pkgSelect" onchange="updateRoi()">
             <option value="14500">3-Phase MotorGuard Controller (380V/400V) — 14,500 ETB</option>
             <option value="9800">Single-Phase MotorGuard Controller (220V) — 9,800 ETB</option>
             <option value="7500">DC MotorGuard Controller (5V–24V DC) — 7,500 ETB</option>
           </select>
         </div>
-
         <div class="control-group">
-          <label><span>Number of Machines / Lines</span><strong id="lblMachines">4 Machines</strong></label>
-          <input type="range" id="inMachines" min="1" max="30" value="4" oninput="updateROI()" />
+          <div class="control-label"><span>Number of Machines / Lines</span><strong id="roiMachinesLbl">4 Machines</strong></div>
+          <input type="range" id="roiMachines" min="1" max="30" value="4" oninput="updateRoi()" />
         </div>
-
         <div class="control-group">
-          <label><span>Add Satellite Gearbox Vibration Pods (+3,800 ETB each)</span><strong id="lblPods">4 Pods</strong></label>
-          <input type="range" id="inPods" min="0" max="30" value="4" oninput="updateROI()" />
+          <div class="control-label"><span>Add Satellite Gearbox Vibration Pods (+3,800 ETB each)</span><strong id="roiPodsLbl">4 Pods</strong></div>
+          <input type="range" id="roiPods" min="0" max="30" value="4" oninput="updateRoi()" />
         </div>
-
         <div class="control-group">
-          <label><span>Estimated Monthly Downtime & Blade Waste Saved per Machine (ETB)</span><strong id="lblSavings">6,500 ETB</strong></label>
-          <input type="range" id="inSavings" min="2500" max="20000" step="500" value="6500" oninput="updateROI()" />
+          <label><strong>Estimated Monthly Downtime &amp; Blade Waste Saved per Machine (ETB)</strong></label>
+          <input type="number" id="roiSavingsPerMachine" value="6500" min="1000" step="500" oninput="updateRoi()" />
         </div>
       </div>
 
-      <div class="roi-summary">
-        <div>
-          <h3 style="margin-bottom: 0.75rem; color: #fff;">Estimated Deployment Summary (ETB)</h3>
-          <div class="roi-row">
-            <span>Controllers Subtotal:</span>
-            <strong id="outCtrlCost">58,000 ETB</strong>
-          </div>
-          <div class="roi-row">
-            <span>Gearbox Vibration Pods Subtotal:</span>
-            <strong id="outPodCost">15,200 ETB</strong>
-          </div>
-          <div class="roi-row">
-            <span>Total Upfront Hardware Investment:</span>
-            <strong id="outTotalCapex" style="color: var(--accent);">73,200 ETB</strong>
-          </div>
-          <div class="roi-row">
-            <span>Optional Fleet Cloud & Telegram SaaS:</span>
-            <strong id="outSaas">3,400 ETB / mo</strong>
-          </div>
-          <div class="roi-row">
-            <span>Estimated Gross Monthly Factory Savings:</span>
-            <strong id="outMonthlySave" style="color: var(--green);">26,000 ETB / mo</strong>
-          </div>
-        </div>
-        <div class="roi-row" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155;">
-          <span>Estimated Hardware Payback Period:</span>
-          <span class="roi-highlight" id="outPayback">2.8 Months</span>
-        </div>
+      <div class="card">
+        <h3>Estimated Deployment Summary (ETB)</h3>
+        <div class="summary-row"><span>Controllers Subtotal:</span><strong id="sumCtrl">58,000 ETB</strong></div>
+        <div class="summary-row"><span>Gearbox Vibration Pods Subtotal:</span><strong id="sumPods">15,200 ETB</strong></div>
+        <div class="summary-row"><span>Total Upfront Hardware Investment:</span><strong id="sumTotal">73,200 ETB</strong></div>
+        <div class="summary-row"><span>Optional Fleet Cloud &amp; Telegram SaaS:</span><strong id="sumSaas">3,400 ETB / mo</strong></div>
+        <div class="summary-row"><span>Estimated Gross Monthly Factory Savings:</span><strong id="sumMonthlySave">26,000 ETB / mo</strong></div>
+        <div class="summary-row"><span>Estimated Hardware Payback Period:</span><strong id="sumPayback">2.8 Months</strong></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 14-DAY FACTORY PILOT & CONTACT -->
-  <section id="pilot">
-    <div class="contact-card">
-      <div class="contact-info">
-        <span class="section-tag">14-Day Industrial Pilot Program</span>
-        <h2 style="font-size: 1.8rem; margin-bottom: 0.75rem;">Deploy a Live Pilot Unit on Your Shop Floor</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">
-          We install, calibrate, and validate our MotorGuard + Gearbox Pod system on one critical motor or cut-to-length line at your facility under a mutual NDA.
-        </p>
-        <ul>
+<!-- SECTION 5: 14-DAY PILOT PROGRAM -->
+<section id="pilot">
+  <div class="container">
+    <div class="section-tag">14-Day Industrial Pilot Program</div>
+    <h2 class="section-title">Deploy a Live Pilot Unit on Your Shop Floor</h2>
+    <p class="section-sub">We install, calibrate, and validate our MotorGuard + Gearbox Pod system on one critical motor or cut-to-length line at your facility under a mutual NDA.</p>
+
+    <div class="pilot-grid">
+      <div class="card">
+        <h3>Direct Engineering &amp; Sales Contact</h3>
+        <ul class="pilot-list">
           <li><strong>Company:</strong> KAB ENGINEERING AND AUTOMATION ONE MEMBER PLC</li>
-          <li><strong>Founder & General Manager:</strong> Kidane Abebe</li>
-          <li><strong>Location:</strong> Addis Ababa, Akaki Kality Sub-City, Woreda 08 (Serving Akaki Kality, Kilinto, Bole Lemi, Gelan & Bishoftu)</li>
-          <li><strong>Direct Phone / Telegram:</strong> +251 912 628 530</li>
+          <li><strong>Founder &amp; General Manager:</strong> Kidane Abebe</li>
+          <li><strong>Location:</strong> Addis Ababa, Akaki Kality Sub-City, Woreda 08 (Serving Akaki Kality, Kilinto, Bole Lemi, Gelan &amp; Bishoftu)</li>
+          <li><strong>Direct Phone / Telegram:</strong> <a href="tel:+251912628530">+251 912 628 530</a></li>
         </ul>
       </div>
 
-      <form class="form-grid" onsubmit="submitPilotRequest(event)">
-        <h3 style="color: #fff; font-size: 1.15rem;">Request a Factory Site Visit or Quote</h3>
-        <input type="text" id="fFactory" placeholder="Factory / Company Name (e.g., Abyssinia Steel Tube Mill)" required />
-        <input type="text" id="fContact" placeholder="Your Name & Role (e.g., Plant / Maintenance Manager)" required />
-        <input type="tel" id="fPhone" placeholder="Phone / Telegram Number (+251 9...)" required />
-        <select id="fMachine">
-          <option value="3-Phase Cut-to-Length Shear / Saw">3-Phase Motor + Gearbox + Cutting Blade Line</option>
-          <option value="3-Phase Heavy Motor & Gearbox">3-Phase Heavy Induction Motor & Gearbox</option>
-          <option value="Single-Phase 220V Machine">Single-Phase 220V AC Machine</option>
-          <option value="DC Drive Motor">DC Drive Motor (5V–24V)</option>
-        </select>
-        <textarea id="fNotes" rows="3" placeholder="Motor kW rating, shaft diameter, or specific downtime problem..."></textarea>
-        <button type="submit" class="btn-primary">Submit Pilot Request</button>
-        <p id="formFeedback" style="font-size: 0.85rem; color: var(--green); display: none;"></p>
-      </form>
+      <div class="card">
+        <h3>Request a Factory Site Visit or Quote</h3>
+        <form onsubmit="submitPilotForm(event)">
+          <div class="control-group"><input type="text" id="pName" placeholder="Your Full Name & Role (e.g., Plant Manager)" required /></div>
+          <div class="control-group"><input type="text" id="pFactory" placeholder="Factory / Company Name & Industrial Zone" required /></div>
+          <div class="control-group"><input type="tel" id="pPhone" placeholder="Phone / Telegram Number (+251...)" required /></div>
+          <div class="control-group">
+            <select id="pMachine">
+              <option>3-Phase Motor + Gearbox + Cutting Blade Line</option>
+              <option>3-Phase Heavy Induction Motor &amp; Gearbox</option>
+              <option>Single-Phase 220V AC Machine</option>
+              <option>DC Drive Motor (5V–24V)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Pilot Request</button>
+          <p id="pilotFeedback" style="margin-top:10px; font-size:0.86rem; color:var(--emerald);"></p>
+        </form>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <p>&copy; 2026 KAB ENGINEERING AND AUTOMATION ONE MEMBER PLC (ካብ ኢንጂነሪንግ እና አውቶሜሽን ባለአንድ አባል ኃ/የተ/የግ/ማህበር). All Rights Reserved. Akaki Kality, Addis Ababa, Ethiopia.</p>
-  </footer>
+<footer>
+  <div class="container">
+    &copy; 2026 KAB ENGINEERING AND AUTOMATION ONE MEMBER PLC (ካብ ኢንጂነሪንግ እና አውቶሜሽን ባለአንድ አባል ኃ/የተ/የግ/ማህበር). All Rights Reserved. Akaki Kality, Addis Ababa, Ethiopia.
+  </div>
+</footer>
 
-  <script>
-    // Bilingual Toggle (English / Amharic)
-    let isAmharic = false;
-    const translations = {
-      en: {
-        heroTag: "Smart-Edge IIoT & Predictive Maintenance • Made in Ethiopia",
-        heroTitle: "Stop Motor Burnouts, Gearbox Failures & Blade Breakage Before Downtime Happens",
-        heroDesc: "Purpose-built for Ethiopian factories in Akaki Kality, Bole Lemi, Kilinto, and Bishoftu. Our motor-mounted Edge-AI controller combines sub-second contactor cutoff, offline smartphone visibility (http://kab-line1.local), and dual-blade wear analytics—with zero cloud dependency.",
-        heroBtn1: "Try Interactive Edge-AI Simulator",
-        heroBtn2: "Book 14-Day Factory Pilot",
-        stat1: "Contactor Fault Cutoff",
-        stat2: "Local Wi-Fi & RS485 Ready",
-        stat3: "Average Factory Payback",
-        simTag: "Interactive Edge-AI Diagnostic Engine",
-        simTitle: "Test Our 2×2 Fault Attribution & Dual-Blade Wear Engine",
-        simDesc: "Adjust motor load current, grid voltage sag, optical RPM, and gearbox vibration below to see how our Slip-Compensated Specific Cutting Energy (J/rev) separates pure blade dulling from gearbox bearing wear.",
-        senTag: "Complete 6-Sensor Hardware Suite",
-        senTitle: "Direct Motor-Body & Gearbox Contact Engineering",
-        senDesc: "Housed in locally 3D-printed luxury curved PETG enclosures with stainless steel worm-gear hose clamp straps and internal high-voltage isolation barriers.",
-        calcTag: "Local ETB Pricing & Factory Payback",
-        calcTitle: "Calculate Your Factory Investment & ROI in Ethiopian Birr",
-        calcDesc: "Paid 100% in ETB with zero foreign-currency bottlenecks. Preventing just one burnt 15 kW motor or ruined batch of cut steel tubes pays for the hardware."
-      },
-      am: {
-        heroTag: "ዘመናዊ የኢንዱስትሪ IIoT እና Edge-AI • በኢትዮጵያ የተሰራ",
-        heroTitle: "የሞተር መቃጠልን፣ የጊርቦክስ ብልሽትን እና የመቁረጫ ምላጭ መሰበርን አስቀድመው ይከላከሉ",
-        heroDesc: "በአቃቂ ቃሊቲ፣ ቦሌ ለሚ፣ ቂሊንጦ እና ቢሾፍቱ ለሚገኙ የኢትዮጵያ ፋብሪካዎች ተብሎ የተሰራ። ያለ ኢንተርኔት በስልክዎ (http://kab-line1.local) የሚሰራ፣ ሞተርን ከ1 ሰከንድ በታች የሚያቋርጥ እና የምላጭ መድከምን የሚተነብይ ቴክኖሎጂ።",
-        heroBtn1: "የEdge-AI መሞከሪያውን ይጠቀሙ",
-        heroBtn2: "የ14-ቀን የፋብሪካ ሙከራ ይዘዙ",
-        stat1: "ፈጣን የሞተር መከላከያ መዝጊያ",
-        stat2: "ያለ ኢንተርኔት በስልክ ይሰራል",
-        stat3: "አማካይ የወጪ መመለሻ ጊዜ",
-        simTag: "የEdge-AI መመርመሪያ ሲሙሌተር",
-        simTitle: "የምላጭ መድከም እና የጊርቦክስ ብልሽት መለያ ሲስተምን ይሞክሩ",
-        simDesc: "የኤሌክትሪክ ቮልቴጅ መዋዠቅን ሳይዛባ የመቁረጫ ምላጭ መድከምን እና የጊርቦክስ ንዝረትን በትክክል እንዴት እንደሚለይ ከታች ያሉትን መቆጣጠሪያዎች በማንቀሳቀስ ይመልከቱ።",
-        senTag: "ባለ 6-ሴንሰር ሙሉ ሃርድዌር",
-        senTitle: "በቀጥታ ሞተሩ እና ጊርቦክሱ ላይ የሚታሰር ዲዛይን",
-        senDesc: "በ3D ፕሪንተር በተሰራ ጠንካራ PETG ሳጥን እና በማይዝግ ብረት ማሰሪያ (Hose Clamp) በቀጥታ ሞተሩ ላይ የሚገጠም።",
-        calcTag: "በኢትዮጵያ ብር የወጪ እና ትርፍ ማስያ",
-        calcTitle: "የፋብሪካዎን ኢንቨስትመንት እና ወጪ መመለሻ ጊዜ በብር ያስሉ",
-        calcDesc: "ሙሉ በሙሉ በኢትዮጵያ ብር የሚከፈል፤ የውጭ ምንዛሬ ችግር የሌለበት። አንድ የ15 kW ሞተር ከመቃጠል ማዳን ብቻ የመሳሪያውን ወጪ ይመልሳል።"
+<script>
+  // Language Toggle
+  let isAmharic = false;
+  function toggleLanguage() {
+    isAmharic = !isAmharic;
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = isAmharic ? el.getAttribute('data-am') : el.getAttribute('data-en');
+    });
+  }
+
+  // Edge-AI Dual-Blade & 2x2 Simulator
+  let bladeMode = 'saw';
+  function setBladeMode(mode) {
+    bladeMode = mode;
+    document.getElementById('btnSaw').classList.toggle('active', mode === 'saw');
+    document.getElementById('btnShear').classList.toggle('active', mode === 'shear');
+    updateEdgeSim();
+  }
+
+  function updateEdgeSim() {
+    const v = parseFloat(document.getElementById('inVolt').value);
+    const a = parseFloat(document.getElementById('inAmp').value);
+    const rpm = parseFloat(document.getElementById('inRpm').value);
+    const vib = parseFloat(document.getElementById('inVib').value);
+
+    document.getElementById('valVolt').textContent = v + ' V';
+    document.getElementById('valAmp').textContent = a.toFixed(1) + ' A';
+    document.getElementById('valRpm').textContent = rpm + ' RPM';
+    document.getElementById('valVib').textContent = vib.toFixed(2) + ' g';
+
+    const pActive = 1.732 * v * a * 0.84;
+    const pIdle = 1800;
+    const revPerSec = Math.max(rpm / 60, 1);
+    const jrev = Math.max((pActive - pIdle) / revPerSec, 12.0);
+
+    const eSharp = 42.0;
+    const limitMult = bladeMode === 'saw' ? 1.65 : 1.80;
+    const wearPct = Math.min(Math.max(((jrev - eSharp) / (eSharp * (limitMult - 1))) * 100, 0), 100);
+    const wearRate = bladeMode === 'saw'
+      ? (1.2 + (wearPct * 0.045)).toFixed(1) + ' %/hr'
+      : (4.5 + (wearPct * 0.14)).toFixed(1) + ' %/1k cuts';
+
+    document.getElementById('outJrev').textContent = jrev.toFixed(1) + ' J/rev';
+    document.getElementById('outWear').textContent = wearPct.toFixed(1) + '%';
+    document.getElementById('outRate').textContent = wearRate;
+
+    // Update Hero LCD mirror
+    document.getElementById('lcdVolt').textContent = v.toFixed(1) + ' V';
+    document.getElementById('lcdAmp').textContent = a.toFixed(1) + ' A';
+    document.getElementById('lcdJrev').textContent = jrev.toFixed(1) + ' J/rev';
+    document.getElementById('lcdRpm').textContent = rpm.toLocaleString() + ' RPM';
+    document.getElementById('lcdVib').textContent = vib.toFixed(2) + ' g (RMS)';
+    document.getElementById('lcdWear').textContent = Math.round(wearPct) + '% (1,240)';
+
+    const relayEl = document.getElementById('outRelay');
+    const diagBox = document.getElementById('diagBox');
+    const diagTitle = document.getElementById('diagTitle');
+    const diagDesc = document.getElementById('diagDesc');
+    const lcdStatus = document.getElementById('lcdStatus');
+
+    diagBox.className = 'diag-banner';
+    if (v < 340 || a > 27 || (wearPct > 85 && vib > 0.65)) {
+      relayEl.textContent = 'TRIPPED (<1s)';
+      relayEl.style.color = 'var(--red)';
+      diagBox.classList.add('trip');
+      diagTitle.textContent = '2×2 MATRIX: CRITICAL FAULT — CONTACTOR TRIPPED (<1s)';
+      diagDesc.textContent = 'Severe electrical or mechanical overload detected. Relay 1 opened the motor contactor in under 1 second to prevent winding burnout or gear shear.';
+      lcdStatus.textContent = 'FAULT: RELAY 1 TRIPPED • CHECK LINE / JAM';
+      lcdStatus.style.background = 'rgba(239,68,68,0.22)';
+      lcdStatus.style.color = '#fca5a5';
+    } else if (wearPct >= 75 && vib < 0.45) {
+      relayEl.textContent = 'CLOSED (WARN)';
+      relayEl.style.color = 'var(--amber)';
+      diagBox.classList.add('warn');
+      diagTitle.textContent = '2×2 MATRIX: PURE CUTTING BLADE DULLING';
+      diagDesc.textContent = 'Specific Cutting Energy (J/rev) exceeded 75% wear while gearbox vibration remained low. Schedule blade sharpening—no gearbox teardown needed.';
+      lcdStatus.textContent = 'WARN: BLADE WEAR HIGH • SCHEDULE SHARPENING';
+      lcdStatus.style.background = 'rgba(245,158,11,0.22)';
+      lcdStatus.style.color = '#fcd34d';
+    } else if (vib >= 0.45 && wearPct < 75) {
+      relayEl.textContent = 'CLOSED (WARN)';
+      relayEl.style.color = 'var(--amber)';
+      diagBox.classList.add('warn');
+      diagTitle.textContent = '2×2 MATRIX: GEARBOX BEARING / TOOTH WEAR';
+      diagDesc.textContent = 'Satellite Gearbox Pod detected elevated vibration (RMS g) while J/rev cutting energy stayed normal. Inspect gearbox lubrication & bearings—blade is still sharp.';
+      lcdStatus.textContent = 'WARN: GEARBOX VIBRATION HIGH • INSPECT POD';
+      lcdStatus.style.background = 'rgba(245,158,11,0.22)';
+      lcdStatus.style.color = '#fcd34d';
+    } else {
+      relayEl.textContent = 'CLOSED (RUN)';
+      relayEl.style.color = 'var(--emerald)';
+      diagTitle.textContent = '2×2 MATRIX: NORMAL OPERATION';
+      diagDesc.textContent = 'Cutting energy (J/rev) and gearbox vibration are within sharp baseline limits. Grid voltage fluctuations are automatically compensated.';
+      lcdStatus.textContent = 'STATUS: HEALTHY • SHARP BLADE & GEARBOX OK';
+      lcdStatus.style.background = 'rgba(16,185,129,0.18)';
+      lcdStatus.style.color = '#34d399';
+    }
+  }
+
+  // Induction Motor Back-EMF & Pull-Out Torque Simulator
+  let simState = { vLL: 400, loadPct: 100, rpm: 1455, stalled: false, fieldAngle: 0, rotorAngle: 0 };
+
+  function applyEmfPreset(v, load, btn) {
+    document.getElementById('emfVolt').value = v;
+    document.getElementById('emfLoad').value = load;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    updateEmfSim();
+  }
+
+  function updateEmfSim() {
+    const vLL = parseFloat(document.getElementById('emfVolt').value);
+    const loadPct = parseFloat(document.getElementById('emfLoad').value);
+    document.getElementById('emfVoltVal').textContent = vLL + ' V';
+    document.getElementById('emfLoadVal').textContent = loadPct + ' %';
+
+    const vPh = vLL / 1.73205;
+    const vRatio = vLL / 400.0;
+    const tMaxPct = 220.0 * (vRatio * vRatio); // Pull-out torque scales with V^2
+    const stalled = tMaxPct < loadPct;
+
+    let rpm, slipPct, eBack, currentA, heatPct;
+    if (stalled) {
+      rpm = 0;
+      slipPct = 100.0;
+      eBack = 0.0;
+      currentA = 14.5 * 5.6 * vRatio; // Locked-rotor surge
+      heatPct = Math.pow(currentA / 14.5, 2) * 100;
+    } else {
+      // Slip rises inversely with V^2 to sustain load torque
+      const baseSlip = 0.03 * (loadPct / 100.0) / Math.max(vRatio * vRatio, 0.25);
+      slipPct = Math.min(baseSlip * 100, 22.0);
+      rpm = Math.round(1500 * (1 - slipPct / 100));
+      eBack = vPh * (1 - slipPct / 100) * 0.956;
+      currentA = 14.5 * (loadPct / 100.0) / Math.max(vRatio, 0.4);
+      heatPct = Math.pow(currentA / 14.5, 2) * 100;
+    }
+
+    simState = { ...simState, vLL, loadPct, rpm, stalled };
+
+    document.getElementById('emfVvsE').textContent = `${vPh.toFixed(1)} V vs ${eBack.toFixed(1)} V`;
+    document.getElementById('emfCurrent').textContent = `${currentA.toFixed(1)} A`;
+    document.getElementById('emfSpeed').textContent = `${rpm.toLocaleString()} RPM (${slipPct.toFixed(1)}%)`;
+    document.getElementById('emfHeat').textContent = `${Math.round(heatPct)}%`;
+
+    const emfRatioPct = vPh > 0 ? (eBack / vPh) * 100 : 0;
+    document.getElementById('barEmfTxt').textContent = `${emfRatioPct.toFixed(1)}% of V_ph`;
+    document.getElementById('barEmf').style.width = `${Math.min(emfRatioPct, 100)}%`;
+
+    document.getElementById('barTorqueTxt').textContent = `${Math.round(tMaxPct)}% Peak vs ${loadPct}% Load`;
+    const torqueBar = document.getElementById('barTorque');
+    torqueBar.style.width = `${Math.min((tMaxPct / 240) * 100, 100)}%`;
+    torqueBar.style.background = stalled ? 'var(--red)' : (tMaxPct < loadPct * 1.25 ? 'var(--amber)' : 'var(--emerald)');
+
+    document.getElementById('barHeatTxt').textContent = `${Math.round(heatPct)}% Rated I²R`;
+    const heatBar = document.getElementById('barHeat');
+    heatBar.style.width = `${Math.min(heatPct / 4, 100)}%`;
+    heatBar.style.background = heatPct > 220 ? 'var(--red)' : (heatPct > 125 ? 'var(--amber)' : 'var(--emerald)');
+
+    const box = document.getElementById('emfDiagBox');
+    const title = document.getElementById('emfDiagTitle');
+    const desc = document.getElementById('emfDiagDesc');
+    box.className = 'diag-banner';
+
+    if (stalled) {
+      box.classList.add('trip');
+      title.textContent = 'PULL-OUT STALL (0 RPM, Eb = 0 V) — KAB RELAY 1 TRIPS IN <1 SECOND';
+      desc.textContent = `Peak torque (${Math.round(tMaxPct)}%) fell below cutting load (${loadPct}%). Rotor stalled, Back-EMF collapsed to 0 V, and locked-rotor current surged to ${currentA.toFixed(1)} A. KAB controller cuts power immediately to prevent winding burnout.`;
+    } else if (vLL < 365 || heatPct > 125) {
+      box.classList.add('warn');
+      title.textContent = 'VOLTAGE SAG COMPENSATED — BACK-EMF DROPPED, CURRENT RISING';
+      desc.textContent = `Lower grid voltage (${vLL} V) slowed the rotor to ${rpm} RPM, dropping Back-EMF to ${eBack.toFixed(1)} V. The wider (V - Eb) gap pulled ${currentA.toFixed(1)} A (+${Math.round(heatPct - 100)}% copper heat). KAB J/rev formula prevents false dull-blade alarms.`;
+    } else {
+      title.textContent = 'BALANCED ELECTROMAGNETIC TORQUE';
+      desc.textContent = 'Strong Back-EMF opposes incoming line voltage, keeping stator current near rated 14.5 A and winding temperature safe.';
+    }
+  }
+
+  // Canvas Animation Loop for Stator Rotating Field & Rotor Bars
+  function animateMotor() {
+    const canvas = document.getElementById('motorCanvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = 135, cy = h / 2;
+      simState.fieldAngle += 0.055;
+      if (!simState.stalled) {
+        simState.rotorAngle += 0.055 * (simState.rpm / 1500);
       }
-    };
 
-    function toggleLanguage() {
-      isAmharic = !isAmharic;
-      const dict = isAmharic ? translations.am : translations.en;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-    }
+      // Stator outer housing
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 82, 0, Math.PI * 2);
+      ctx.stroke();
 
-    // Interactive Edge-AI Simulator Logic
-    let bladeMode = "circular";
-    function setBladeMode(mode) {
-      bladeMode = mode;
-      document.getElementById("btnCircular").classList.toggle("active", mode === "circular");
-      document.getElementById("btnStraight").classList.toggle("active", mode === "straight");
-      updateSimulator();
-    }
+      // Rotating magnetic flux vector
+      const fx = cx + Math.cos(simState.fieldAngle) * 72;
+      const fy = cy + Math.sin(simState.fieldAngle) * 72;
+      ctx.strokeStyle = 'rgba(56,189,248,0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(fx, fy);
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(fx, fy, 5, 0, Math.PI * 2);
+      ctx.fill();
 
-    function updateSimulator() {
-      const V = parseFloat(document.getElementById("inVolt").value);
-      const I = parseFloat(document.getElementById("inAmp").value);
-      const RPM = parseFloat(document.getElementById("inRpm").value);
-      const vib = parseFloat(document.getElementById("inVib").value);
+      // Rotor body
+      ctx.fillStyle = simState.stalled ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.16)';
+      ctx.strokeStyle = simState.stalled ? '#ef4444' : '#10b981';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
 
-      document.getElementById("lblVolt").textContent = V.toFixed(0) + " V";
-      document.getElementById("lblAmp").textContent = I.toFixed(1) + " A";
-      document.getElementById("lblRpm").textContent = RPM.toFixed(0) + " RPM";
-      document.getElementById("lblVib").textContent = vib.toFixed(2) + " g";
-
-      // Slip-Compensated Specific Cutting Energy (J/rev)
-      const pf = 0.85;
-      const pActive = 1.732 * V * I * pf;
-      const pIdle = 2200; // Baseline idle watts
-      const netWatts = Math.max(0, pActive - pIdle);
-      const revPerSec = RPM / 60.0;
-      const jPerRev = netWatts / revPerSec;
-
-      const sharpBase = 42.0; // Sharp baseline J/rev
-      const dullMult = bladeMode === "circular" ? 1.65 : 1.80;
-      const dullLimit = sharpBase * dullMult;
-
-      let wearPct = ((jPerRev - sharpBase) / (dullLimit - sharpBase)) * 100.0;
-      wearPct = Math.max(0, Math.min(100, wearPct));
-
-      const rateText = bladeMode === "circular"
-        ? (1.2 + wearPct * 0.04).toFixed(1) + " %/hr"
-        : (2.5 + wearPct * 0.08).toFixed(1) + " %/1k cuts";
-
-      document.getElementById("outJrev").textContent = jPerRev.toFixed(1) + " J/rev";
-      document.getElementById("outWear").textContent = wearPct.toFixed(1) + "%";
-      document.getElementById("outRate").textContent = rateText;
-
-      // Update Hero LCD Mirror
-      document.getElementById("heroVolts").textContent = V.toFixed(1) + " V";
-      document.getElementById("heroAmps").textContent = I.toFixed(1) + " A";
-      document.getElementById("heroEnergy").textContent = jPerRev.toFixed(1) + " J/rev";
-      document.getElementById("heroRpm").textContent = RPM.toFixed(0) + " RPM";
-      document.getElementById("heroVib").textContent = vib.toFixed(2) + " g (RMS)";
-      document.getElementById("heroBlade").textContent = wearPct.toFixed(0) + "% (" + (bladeMode === "circular" ? "SAW" : "SHEAR") + ")";
-
-      // 2x2 Fault Attribution Matrix
-      const diagBox = document.getElementById("diagBox");
-      const diagTitle = document.getElementById("diagTitle");
-      const diagText = document.getElementById("diagText");
-      const outRelay = document.getElementById("outRelay");
-      const heroBanner = document.getElementById("heroBanner");
-      const heroLedRed = document.getElementById("heroLedRed");
-
-      diagBox.className = "diagnosis-panel";
-      heroLedRed.classList.remove("active");
-
-      if (V < 335 || I > 29 || vib >= 0.85 || RPM < 1050) {
-        diagBox.classList.add("fault");
-        heroLedRed.classList.add("active");
-        diagTitle.textContent = "2×2 MATRIX: CRITICAL FAULT — CONTACTOR TRIPPED (<1s)";
-        diagText.textContent = "Severe mechanical jam, excessive gearbox vibration, or under-voltage detected. Relay 1 opened immediately to protect motor and blade.";
-        outRelay.textContent = "OPEN (TRIPPED)";
-        outRelay.style.color = "var(--red)";
-        heroBanner.textContent = "FAULT TRIPPED: RELAY 1 OPEN (<1s CUTOFF)";
-        heroBanner.style.color = "var(--red)";
-        heroBanner.style.borderColor = "var(--red)";
-      } else if (wearPct >= 80 && vib < 0.45) {
-        diagBox.classList.add("warn");
-        diagTitle.textContent = "2×2 MATRIX: PURE CUTTING BLADE DULLING";
-        diagText.textContent = "High Specific Cutting Energy (J/rev) with normal gearbox vibration. Schedule blade sharpening/replacement—gearbox bearings remain healthy.";
-        outRelay.textContent = "CLOSED (WARN)";
-        outRelay.style.color = "var(--amber)";
-        heroBanner.textContent = "WARNING: BLADE DULLING (" + wearPct.toFixed(0) + "% WEAR)";
-        heroBanner.style.color = "var(--amber)";
-        heroBanner.style.borderColor = "var(--amber)";
-      } else if (wearPct < 80 && vib >= 0.45) {
-        diagBox.classList.add("warn");
-        diagTitle.textContent = "2×2 MATRIX: GEARBOX BEARING / TOOTH WEAR ONLY";
-        diagText.textContent = "Elevated gearbox vibration (g-force) while blade cutting energy (J/rev) is normal. Inspect gearbox lubrication and gears—do not replace a sharp blade.";
-        outRelay.textContent = "CLOSED (WARN)";
-        outRelay.style.color = "var(--amber)";
-        heroBanner.textContent = "WARNING: GEARBOX VIBRATION (" + vib.toFixed(2) + " g)";
-        heroBanner.style.color = "var(--amber)";
-        heroBanner.style.borderColor = "var(--amber)";
-      } else {
-        diagTitle.textContent = "2×2 MATRIX: NORMAL OPERATION";
-        diagText.textContent = "Cutting energy (J/rev) and gearbox vibration are within sharp baseline limits. Grid voltage fluctuations are automatically compensated.";
-        outRelay.textContent = "CLOSED (RUN)";
-        outRelay.style.color = "var(--green)";
-        heroBanner.textContent = "STATUS: HEALTHY • SHARP BLADE & GEARBOX OK";
-        heroBanner.style.color = "var(--green)";
-        heroBanner.style.borderColor = "var(--green)";
+      // Rotor cage bars
+      for (let i = 0; i < 8; i++) {
+        const ang = simState.rotorAngle + (i * Math.PI) / 4;
+        const bx = cx + Math.cos(ang) * 38;
+        const by = cy + Math.sin(ang) * 38;
+        ctx.fillStyle = simState.stalled ? '#fca5a5' : '#34d399';
+        ctx.beginPath();
+        ctx.arc(bx, by, 3.5, 0, Math.PI * 2);
+        ctx.fill();
       }
+
+      // Center shaft
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right-side live schematic readout on canvas
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px monospace';
+      ctx.fillText('STATOR FIELD: 1,500 RPM (50 Hz)', 238, 48);
+      ctx.fillStyle = simState.stalled ? '#fca5a5' : '#34d399';
+      ctx.fillText(`ROTOR SHAFT : ${simState.rpm} RPM`, 238, 74);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`FORMULA     : I = (V - Eb) / Z`, 238, 104);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(`PEAK TORQUE : Tmax ∝ V²`, 238, 130);
+      ctx.fillStyle = simState.stalled ? '#ef4444' : '#10b981';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText(simState.stalled ? 'STATUS: STALLED -> RELAY TRIP' : 'STATUS: SPINNING & PROTECTED', 238, 166);
     }
+    requestAnimationFrame(animateMotor);
+  }
 
-    // ETB ROI Calculator
-    function updateROI() {
-      const unitPrice = parseInt(document.getElementById("pkgType").value, 10);
-      const machines = parseInt(document.getElementById("inMachines").value, 10);
-      const pods = parseInt(document.getElementById("inPods").value, 10);
-      const savePerMachine = parseInt(document.getElementById("inSavings").value, 10);
+  // ROI Calculator
+  function updateRoi() {
+    const unitPrice = parseFloat(document.getElementById('pkgSelect').value);
+    const machines = parseInt(document.getElementById('roiMachines').value, 10);
+    const pods = parseInt(document.getElementById('roiPods').value, 10);
+    const savePerMachine = parseFloat(document.getElementById('roiSavingsPerMachine').value) || 0;
 
-      document.getElementById("lblMachines").textContent = machines + (machines === 1 ? " Machine" : " Machines");
-      document.getElementById("lblPods").textContent = pods + (pods === 1 ? " Pod" : " Pods");
-      document.getElementById("lblSavings").textContent = savePerMachine.toLocaleString() + " ETB";
+    document.getElementById('roiMachinesLbl').textContent = machines + (machines === 1 ? ' Machine' : ' Machines');
+    document.getElementById('roiPodsLbl').textContent = pods + (pods === 1 ? ' Pod' : ' Pods');
 
-      const ctrlCost = unitPrice * machines;
-      const podCost = 3800 * pods;
-      const totalCapex = ctrlCost + podCost;
-      const saasMonthly = 850 * machines;
-      const totalMonthlySave = savePerMachine * machines;
-      const netMonthlyBenefit = Math.max(1000, totalMonthlySave - saasMonthly);
-      const paybackMonths = totalCapex / netMonthlyBenefit;
+    const ctrlTotal = unitPrice * machines;
+    const podsTotal = 3800 * pods;
+    const upfront = ctrlTotal + podsTotal;
+    const saas = 850 * machines;
+    const monthlySave = savePerMachine * machines;
+    const payback = monthlySave > 0 ? (upfront / monthlySave).toFixed(1) + ' Months' : 'N/A';
 
-      document.getElementById("outCtrlCost").textContent = ctrlCost.toLocaleString() + " ETB";
-      document.getElementById("outPodCost").textContent = podCost.toLocaleString() + " ETB";
-      document.getElementById("outTotalCapex").textContent = totalCapex.toLocaleString() + " ETB";
-      document.getElementById("outSaas").textContent = saasMonthly.toLocaleString() + " ETB / mo";
-      document.getElementById("outMonthlySave").textContent = totalMonthlySave.toLocaleString() + " ETB / mo";
-      document.getElementById("outPayback").textContent = paybackMonths.toFixed(1) + " Months";
-    }
+    document.getElementById('sumCtrl').textContent = ctrlTotal.toLocaleString() + ' ETB';
+    document.getElementById('sumPods').textContent = podsTotal.toLocaleString() + ' ETB';
+    document.getElementById('sumTotal').textContent = upfront.toLocaleString() + ' ETB';
+    document.getElementById('sumSaas').textContent = saas.toLocaleString() + ' ETB / mo';
+    document.getElementById('sumMonthlySave').textContent = monthlySave.toLocaleString() + ' ETB / mo';
+    document.getElementById('sumPayback').textContent = payback;
+  }
 
-    function submitPilotRequest(e) {
-      e.preventDefault();
-      const factory = document.getElementById("fFactory").value;
-      const contact = document.getElementById("fContact").value;
-      const feedback = document.getElementById("formFeedback");
-      feedback.style.display = "block";
-      feedback.textContent = "Thank you, " + contact + "! Your 14-day pilot request for " + factory + " is logged. Kidane Abebe (+251 912 628 530) will contact you shortly.";
-    }
+  function submitPilotForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('pName').value;
+    const factory = document.getElementById('pFactory').value;
+    document.getElementById('pilotFeedback').textContent =
+      `Thank you, ${name}. Your pilot request for ${factory} is ready—call or Telegram Kidane Abebe at +251 912 628 530 for immediate Akaki Kality / Addis Ababa scheduling.`;
+  }
 
-    updateSimulator();
-    updateROI();
-  </script>
+  updateEdgeSim();
+  updateEmfSim();
+  updateRoi();
+  animateMotor();
+</script>
 </body>
 </html>
